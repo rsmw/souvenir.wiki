@@ -32,17 +32,17 @@ This syntax is designed to allow more-or-less arbitrary punctuation inside the s
 
 ## Basic control flow
 
-A Souvenir story file is divided up into **knots**. This terminology is borrowed from Ink, and the Souvenir version shares the same syntax:
+A Souvenir story file is divided up into **scenes**.
 
 ```souvenir
 == start
-> Printing from knot "start."
+> Printing from scene "start."
 
 == example
-> Printing from knot "example."
+> Printing from scene "example."
 ```
 
-Control flow jumps to a new knot using the **divert** operator (`->`). Here's a program that runs in an infinite loop, jumping back and forth between two knots:
+Control flow jumps to a new scene using the **divert** operator (`->`). Here's a program that runs in an infinite loop, jumping back and forth between two scenes:
 
 ```souvenir
 == start
@@ -52,7 +52,7 @@ Control flow jumps to a new knot using the **divert** operator (`->`). Here's a 
 -> start
 ```
 
-Knots may take arguments:
+Scenes may take arguments:
 
 ```souvenir
 == example(Counter)

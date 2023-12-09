@@ -1,22 +1,22 @@
 # Souvenir documentation
 
-Souvenir is a game scripting language influenced by Ink and Erlang.
+Souvenir is a game scripting language influenced by languages like Ink and Erlang.
 
 ## String syntax
 
-Souvenir is designed for games that intermingle textual narration and dialogue with control flow logic. As such, textual output has a high priority. String literals start with a right angle bracket followed by a space (`> `) and run to the end of the line:
+Souvenir is designed for games that intermingle textual narration and dialogue with control flow logic. As such, textual output has a high priority. Interpolated string literals, or "quotes," start with a right angle bracket followed by a space (`> `) and run to the end of the line:
 
 ```souvenir
-let Example = > The opening space is required, but not included in the output.
+let Example = > Spaces at the beginning of a quote are not included in the output.
 ```
 
-A string literal on a line by itself is interpreted as a print statement. This is called a *naked string*:
+A string literal on a line by itself is interpreted as a print statement. This is called a *naked quote*:
 
 ```souvenir
 > Hello world.
 ```
 
-Consecutive naked strings, unless separated by blank lines or other statements, will have their contents concatenated together:
+Consecutive naked quotes, unless separated by blank lines or other statements, will have their contents concatenated together:
 
 ```souvenir
 > This line, and those that follow,
@@ -32,29 +32,29 @@ This syntax is designed to allow more-or-less arbitrary punctuation inside the s
 
 ## Basic control flow
 
-A Souvenir story file is divided up into **scenes**.
+A Souvenir script is divided up into **pages**.
 
 ```souvenir
-== start
-> Printing from scene "start."
+:: start
+> Printing from page "start."
 
-== example
-> Printing from scene "example."
+:: example
+> Printing from page "example."
 ```
 
 Control flow jumps to a new scene using the **divert** operator (`->`). Here's a program that runs in an infinite loop, jumping back and forth between two scenes:
 
 ```souvenir
-== start
+:: start
 -> example
 
-== example
+:: example
 -> start
 ```
 
 Scenes may take arguments:
 
 ```souvenir
-== example(Counter)
+:: example(Counter)
 -> example(Counter + 1)
 ```
